@@ -1,0 +1,258 @@
+/* normalizacion */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace, Verdana, Geneva, Tahoma, sans-serif;
+  list-style: none;
+  text-decoration: none;
+  color: white;
+}
+
+body {
+background: linear-gradient(295deg,rgba(128, 161, 101, 1) 0%, rgba(67, 140, 137, 1) 35%, rgba(26, 60, 107, 1) 68%, rgba(0, 33, 99, 1) 100%);
+}
+
+header {
+position: fixed;/* queda fijo el header*/
+right: 0;
+top: 0;
+z-index: 100;/* esto hace que el header se muestre por encima*/
+width: 100%;
+display: flex; /* hace que los hijos se alineen en una fila */
+align-items: center; /* los hijos se alinean verticalmente */
+justify-content: space-between; /* los hijos se distribuyen en el espacio disponible */
+padding: 3% 3%;
+background-color: transparent;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 700; /* negrita, grueso de fuente */
+}
+
+.navbar {
+  display: flex; /* hace que los hijos se alineen en una fila */
+}
+
+.navbar a {
+margin-left: 60px; /* espacio entre los links */
+font-size: 15px;
+font-weight: 600;
+border-bottom: 2px solid transparent; /* borde inferior de los links transparente */
+transition: all .5s ease; /* transicion suave, anima caracteristicas de la lista*/
+}
+
+.navbar a:hover {
+  border-bottom: 2px solid white; /* borde inferior de los links blanco cuando estemos encima*/
+}
+
+#menu-icon{
+  display: none; /*ocultar el icono del menu para wue solo se vea cuando se redusca la pantalla */
+}
+
+#menu-icon {
+color: white;
+font-size: 35px;
+z-index: 101; /* esto hace que el icono se muestre por encima del header*/
+cursor: pointer; /* cambiar el cursor a mano cuando se pasa por encima */
+}
+
+#menu-toggle{
+  display: none; /* ocultar el icono del menu para que no se vea el checkbox */
+}
+
+#menu-icon-action{
+  display: none; /* ocultar el icono del menu para que no se pueda hacer clic */
+}
+
+.hero{
+  height: 100%;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* dos columnas de igual tamaño */
+  align-items: center;
+  gap: 2rem; /* espacio entre las columnas */
+}
+
+section{
+  padding: 0 5% 0 10%;
+}
+
+.hero-text h1{
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.hero-text h5{
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.hero-text p{
+  font-size: 80%;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.hero-image img{
+  width: 300px;
+  height: auto;
+  border-radius: 20%;
+  margin: 10% 0 0 10%;
+  transition: all .5s linear; /* transicion suave, anima caracteristicas de la imagen*/
+}
+
+.hero-image img:hover{
+  width: 350px; /* aumentar el tamaño de la imagen al pasar el raton por encima */
+  opacity: 0.6; /* cambiar la opacidad de la imagen al pasar el raton por encima */
+}
+
+.hero-text a{
+display: inline-block;
+background-color: slategray;
+border: 1px solid transparent;
+padding: 15px 30px;
+line-height: 1.4;
+font-size: 14px;
+font-weight: 500;
+border-radius: 30px;
+text-transform: uppercase;
+transition: all .5s ease;
+margin: 0 15px;
+}
+
+.hero-text a:hover{
+  background-color: transparent; /* cambiar el color de fondo al pasar el raton por encima */
+  border: 1px solid white; /* cambiar el borde al pasar el raton por encima */
+  transform: translateX(8px); /* mover el boton a la derecha al pasar el raton por encima */
+}
+
+.icons {
+  position: absolute;
+  top:50vh;
+  padding: 0 5%;
+  transform: translateY(-50%);
+}
+
+.icons i {
+display: block;
+margin: 26px 0;
+font-size: 24px;
+transition: all .5s ease;
+}
+
+.icons i:hover {
+  transform: translateY(-5px); /* mover el icono hacia arriba al pasar el raton por encima */
+  color: rgb(134, 49, 49); /* cambiar el color del icono al pasar el raton por encima */
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 6%;
+  right: 3%;
+}
+
+.scroll-down i {
+display: block;
+padding: 12px;
+font-size: 25px;
+background-color: grey;
+border-radius: 50%;
+transition: all .5s ease;
+}
+
+.scroll-down i:hover {
+  transform: translateY(-5px); /* mover el icono hacia arriba al pasar el raton por encima */
+  background-color: transparent; /* cambiar el color de fondo al pasar el raton por encima */
+  border: 1px solid white; /* cambiar el borde al pasar el raton por encima */
+}
+
+/* media queries */
+@media (max-width: 992px) {
+  
+  .section {
+    padding: 0 3%;
+    transition: .2s;
+  }
+
+  .hero-text {
+  padding: 0%;
+  }
+
+  .hero-image {
+    text-align: center;
+  }
+
+  .hero-image img{
+  width: 60%;
+  margin: 5% 0 0 5%;
+  }
+
+  .hero-text p {
+  font-size: 70%;
+  }
+
+  .icons {
+  display: flex;
+  position: relative;
+  top: -60px;
+  padding: 0 5%;
+  justify-content: space-around;
+  }
+
+  .scroll-down {
+    display: none;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .menu-icon-action{
+    display: block; /* mostrar el icono del menu para que se vea el checkbox */
+    position: absolute;
+    right: 0;}
+
+  #menu-icon{
+    display: block; /* mostrar el icono del menu para que se vea el checkbox */
+  }
+
+  .hero-text {
+    text-align: center;
+    padding-top: 100px;
+  }
+
+  .hero-image img{
+    max-height: 300px;
+    margin-bottom: 10px;
+  }
+
+  .hero {
+  height: 100%;
+  gap: 1rem;
+  grid-template-columns: 1fr; /* una columna */
+  }
+
+  .navbar {
+    display: none; /* ocultar la barra de navegacion */
+  }
+
+ .icons {
+  display: flex;
+  position: relative;
+  margin-top: 30px;
+  top: 0px;
+  padding: 0 5%;
+  text-align: center;
+  justify-content: space-around;
+  }
+
+}
+  
