@@ -137,7 +137,7 @@ section {
   margin: 10% 0 0 10%;
   height: auto;
   transition: all 5s linear;/* esto hace que la transición sea lineal */
-  border-radius: 40%;
+  border-radius: 30%;
   border: 5px solid black;
 }
 
